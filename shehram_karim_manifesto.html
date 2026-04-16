@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shehram Karim – SVL Vice President</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0b1d35;
+    --navy-light: #122344;
+    --gold: #c8973a;
+    --gold-light: #e8b84b;
+    --cream: #f5efe3;
+    --white: #ffffff;
+    --text-muted: #a0b0c8;
+  }
+
+  body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ──────────────────────────────────────── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 40px;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(200,151,58,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 40% at 20% 80%, rgba(200,151,58,0.08) 0%, transparent 60%);
+  }
+
+  .star-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle, rgba(200,151,58,0.35) 1px, transparent 1px);
+    background-size: 44px 44px;
+    opacity: 0.4;
+    animation: drift 30s linear infinite;
+  }
+
+  @keyframes drift {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(44px, 44px); }
+  }
+
+  .hero-inner { position: relative; z-index: 2; }
+
+  .badge {
+    display: inline-block;
+    border: 1.5px solid var(--gold);
+    color: var(--gold);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 7px 22px;
+    border-radius: 30px;
+    margin-bottom: 30px;
+    animation: fadeDown 0.8s ease both;
+  }
+
+  .hero-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 15vw, 140px);
+    line-height: 0.92;
+    letter-spacing: 2px;
+    color: var(--white);
+    animation: fadeDown 0.9s 0.1s ease both;
+  }
+
+  .hero-name span { color: var(--gold); }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(16px, 3vw, 22px);
+    color: var(--cream);
+    margin-top: 16px;
+    letter-spacing: 1px;
+    animation: fadeDown 1s 0.2s ease both;
+  }
+
+  .hero-divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 32px auto;
+    width: fit-content;
+    animation: fadeDown 1s 0.3s ease both;
+  }
+
+  .hero-divider::before,
+  .hero-divider::after {
+    content: '';
+    width: 80px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold));
+  }
+  .hero-divider::after { background: linear-gradient(90deg, var(--gold), transparent); }
+
+  .diamond {
+    width: 10px;
+    height: 10px;
+    background: var(--gold);
+    transform: rotate(45deg);
+  }
+
+  .hero-tagline {
+    font-size: clamp(14px, 2.5vw, 18px);
+    font-weight: 300;
+    color: var(--text-muted);
+    max-width: 560px;
+    line-height: 1.7;
+    animation: fadeDown 1s 0.4s ease both;
+  }
+
+  .hero-tagline strong {
+    color: var(--cream);
+    font-weight: 500;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    animation: bounce 2s infinite;
+    z-index: 2;
+  }
+
+  .scroll-hint::after {
+    content: '';
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(6px); }
+  }
+
+  /* ── SECTIONS ───────────────────────────────────── */
+  .section {
+    padding: 80px 40px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+
+  .section-heading {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(38px, 7vw, 64px);
+    line-height: 1;
+    color: var(--white);
+    margin-bottom: 32px;
+  }
+
+  .section-heading span { color: var(--gold); }
+
+  .body-text {
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.85;
+    color: #c8d4e0;
+  }
+
+  /* ── INTRO SPLIT ─────────────────────────────────  */
+  .intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin: 0 0 0;
+  }
+
+  @media (max-width: 640px) {
+    .intro-grid { grid-template-columns: 1fr; }
+  }
+
+  .intro-card {
+    background: var(--navy-light);
+    padding: 40px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .intro-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--gold);
+  }
+
+  .intro-card-icon {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 72px;
+    color: rgba(200,151,58,0.12);
+    line-height: 1;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .intro-card-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--gold);
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+  }
+
+  /* ── QUOTE BAND ─────────────────────────────────── */
+  .quote-band {
+    background: var(--gold);
+    padding: 56px 40px;
+    text-align: center;
+  }
+
+  .quote-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(20px, 4vw, 32px);
+    color: var(--navy);
+    line-height: 1.5;
+    max-width: 680px;
+    margin: 0 auto;
+    font-style: italic;
+  }
+
+  .quote-author {
+    margin-top: 20px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(11,29,53,0.65);
+    font-weight: 500;
+  }
+
+  /* ── STRENGTHS ──────────────────────────────────── */
+  .strengths-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 2px;
+    margin-top: 40px;
+  }
+
+  .strength-pill {
+    background: var(--navy-light);
+    border-bottom: 2px solid var(--gold);
+    padding: 28px 20px;
+    text-align: center;
+    transition: background 0.2s;
+  }
+
+  .strength-pill:hover { background: #1a3058; }
+
+  .strength-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: rgba(200,151,58,0.2);
+    line-height: 1;
+    display: block;
+  }
+
+  .strength-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--cream);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* ── GOALS ──────────────────────────────────────── */
+  .goals-list {
+    list-style: none;
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .goal-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    background: var(--navy-light);
+    padding: 24px 28px;
+    transition: transform 0.2s, background 0.2s;
+  }
+
+  .goal-item:hover {
+    transform: translateX(6px);
+    background: #1a3058;
+  }
+
+  .goal-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: var(--gold);
+    line-height: 1;
+    min-width: 40px;
+    flex-shrink: 0;
+  }
+
+  .goal-text {
+    font-size: 15px;
+    font-weight: 300;
+    color: #c8d4e0;
+    line-height: 1.6;
+    padding-top: 8px;
+  }
+
+  /* ── VISION STRIP ───────────────────────────────── */
+  .vision-strip {
+    background: linear-gradient(135deg, #0b1d35 0%, #122344 50%, #0b1d35 100%);
+    border-top: 1px solid rgba(200,151,58,0.3);
+    border-bottom: 1px solid rgba(200,151,58,0.3);
+    padding: 80px 40px;
+    text-align: center;
+  }
+
+  .vision-words {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0;
+  }
+
+  .vision-line {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(28px, 6vw, 56px);
+    letter-spacing: 2px;
+    line-height: 1.15;
+    width: 100%;
+  }
+
+  .vision-line.gold { color: var(--gold); }
+  .vision-line.white { color: var(--white); }
+  .vision-line.muted { color: rgba(255,255,255,0.35); }
+
+  /* ── FINAL CALL ─────────────────────────────────── */
+  .final-section {
+    padding: 100px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .final-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 50% at 50% 50%, rgba(200,151,58,0.12) 0%, transparent 70%);
+  }
+
+  .final-inner { position: relative; z-index: 2; }
+
+  .promise-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    max-width: 700px;
+    margin: 48px auto;
+  }
+
+  @media (max-width: 500px) {
+    .promise-grid { grid-template-columns: 1fr; }
+  }
+
+  .promise-block {
+    background: var(--navy-light);
+    padding: 32px 20px;
+    border-top: 2px solid var(--gold);
+    text-align: center;
+  }
+
+  .promise-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .promise-word {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: var(--gold);
+    letter-spacing: 1px;
+  }
+
+  .cta-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 12vw, 100px);
+    letter-spacing: 3px;
+    color: var(--white);
+    line-height: 0.95;
+    margin-top: 32px;
+  }
+
+  .cta-name span { color: var(--gold); }
+
+  .cta-post {
+    font-size: 13px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 16px;
+  }
+
+  /* ── FOOTER ─────────────────────────────────────── */
+  footer {
+    background: #060f1e;
+    padding: 32px 40px;
+    text-align: center;
+    border-top: 1px solid rgba(200,151,58,0.2);
+  }
+
+  .footer-text {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.2);
+  }
+
+  /* ── ANIMATIONS ─────────────────────────────────── */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* mobile tweaks */
+  @media (max-width: 640px) {
+    .section { padding: 60px 24px; }
+    .intro-card { padding: 30px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="star-grid"></div>
+  <div class="hero-inner">
+    <div class="badge">SVL Vice President · Campaign Manifesto</div>
+    <h1 class="hero-name">Shehram<br><span>Karim</span></h1>
+    <p class="hero-title">Lead with Fairness. Serve with Purpose.</p>
+    <div class="hero-divider"><div class="diamond"></div></div>
+    <p class="hero-tagline">
+      I am not here just to hold a title — I am here with a <strong>clear purpose</strong>
+      to lead with <strong>fairness, honesty, and truth.</strong>
+    </p>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</section>
+
+<!-- ── INTRODUCTION ── -->
+<div class="intro-grid">
+  <div class="intro-card reveal">
+    <span class="intro-card-icon">01</span>
+    <div class="intro-card-title">Why I'm Standing</div>
+    <p class="body-text" style="font-size:15px;">
+      Being an SVL is a position of responsibility, and I understand both its importance and its challenges.
+      Leadership should support students, not burden them — it should guide us, not pressure us.
+    </p>
+    <p class="body-text" style="font-size:15px; margin-top:14px;">
+      My aim is to create an environment where every SVL can perform confidently without losing focus
+      on academics, personal growth, and peace of mind. Leadership should develop us as individuals
+      and prepare us for the future, and I want to make sure every student experiences that growth.
+    </p>
+  </div>
+  <div class="intro-card reveal" style="background:#0f2240;">
+    <span class="intro-card-icon">02</span>
+    <div class="intro-card-title">Who I Am</div>
+    <p class="body-text" style="font-size:15px;">
+      I am a dedicated, responsible, and disciplined student who understands your challenges
+      because I am one of you. Before being an SVL or a leader — I am a student, just like you.
+    </p>
+    <p class="body-text" style="font-size:15px; margin-top:14px;">
+      I understand the pressure of responsibilities, the importance of balance, and the value of being heard.
+      I dare to stand for what is right and carry the responsibility to represent you with honesty and confidence.
+    </p>
+  </div>
+</div>
+
+<!-- ── QUOTE BAND ── -->
+<div class="quote-band">
+  <p class="quote-text">"I believe leadership is not built on reference or influence — it is built on trust, merit and responsibility."</p>
+  <p class="quote-author">— Shehram Karim</p>
+</div>
+
+<!-- ── STRENGTHS ── -->
+<section class="section reveal">
+  <p class="section-label">Experience & Strengths</p>
+  <h2 class="section-heading">What I<br><span>Bring</span></h2>
+  <p class="body-text">
+    I listen, I understand, and I take action. I do not just want to lead —
+    I want to lead with purpose and represent you with integrity.
+  </p>
+  <div class="strengths-grid">
+    <div class="strength-pill"><span class="strength-num">01</span><div class="strength-label">Leadership</div></div>
+    <div class="strength-pill"><span class="strength-num">02</span><div class="strength-label">Teamwork</div></div>
+    <div class="strength-pill"><span class="strength-num">03</span><div class="strength-label">Communication</div></div>
+    <div class="strength-pill"><span class="strength-num">04</span><div class="strength-label">Problem‑Solving</div></div>
+    <div class="strength-pill"><span class="strength-num">05</span><div class="strength-label">Decision‑Making</div></div>
+  </div>
+</section>
+
+<!-- ── GOALS ── -->
+<section class="section reveal">
+  <p class="section-label">Commitments</p>
+  <h2 class="section-heading">My <span>Goals</span></h2>
+  <p class="body-text">If I am given this opportunity I will focus on meaningful and practical improvements.</p>
+  <ul class="goals-list">
+    <li class="goal-item"><span class="goal-number">01</span><span class="goal-text">Ensure equal opportunities so that every SVL gets a fair chance to contribute and grow.</span></li>
+    <li class="goal-item"><span class="goal-number">02</span><span class="goal-text">Work on better coordination with management so that responsibilities become clear, organized and manageable.</span></li>
+    <li class="goal-item"><span class="goal-number">03</span><span class="goal-text">Introduce a more structured system where tasks are distributed fairly and efficiently.</span></li>
+    <li class="goal-item"><span class="goal-number">04</span><span class="goal-text">Promote a balance between leadership roles and academic responsibilities so that no student feels overwhelmed.</span></li>
+    <li class="goal-item"><span class="goal-number">05</span><span class="goal-text">Focus on building confidence and leadership skills in every SVL so that everyone feels capable and empowered.</span></li>
+    <li class="goal-item"><span class="goal-number">06</span><span class="goal-text">Encourage open communication where every student can share ideas, concerns and suggestions without hesitation.</span></li>
+    <li class="goal-item"><span class="goal-number">07</span><span class="goal-text">Create a supportive environment where teamwork and respect are prioritized above all.</span></li>
+    <li class="goal-item"><span class="goal-number">08</span><span class="goal-text">Ensure that recognition is given where it is deserved so that every effort is valued.</span></li>
+    <li class="goal-item"><span class="goal-number">09</span><span class="goal-text">Focus on personal development so that SVLs grow not only as leaders but also as individuals.</span></li>
+  </ul>
+</section>
+
+<!-- ── VISION ── -->
+<div class="vision-strip reveal">
+  <div style="max-width: 900px; margin: 0 auto; text-align: center;">
+    <p class="section-label" style="margin-bottom:32px;">My Vision</p>
+    <div class="vision-words">
+      <div class="vision-line muted">I do not believe in</div>
+      <div class="vision-line gold">One Leader Controlling Everything.</div>
+      <div class="vision-line white" style="margin-top:16px;">I Believe in Empowering</div>
+      <div class="vision-line gold">Every Individual</div>
+      <div class="vision-line white">to Become a Leader.</div>
+    </div>
+    <div style="max-width: 620px; margin: 48px auto 0; display: grid; grid-template-columns: repeat(3,1fr); gap: 24px;">
+      <div style="text-align:center;">
+        <div style="font-family:'Bebas Neue',sans-serif; font-size:15px; letter-spacing:3px; color:var(--gold);">SHARED</div>
+        <div style="font-size:12px; color:var(--text-muted); margin-top:6px; font-weight:300;">Leadership</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-family:'Bebas Neue',sans-serif; font-size:15px; letter-spacing:3px; color:var(--gold);">RESPECTED</div>
+        <div style="font-size:12px; color:var(--text-muted); margin-top:6px; font-weight:300;">Responsibilities</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-family:'Bebas Neue',sans-serif; font-size:15px; letter-spacing:3px; color:var(--gold);">COLLECTIVE</div>
+        <div style="font-size:12px; color:var(--text-muted); margin-top:6px; font-weight:300;">Growth</div>
+      </div>
+    </div>
+    <p class="body-text" style="margin-top:40px; font-size:15px;">
+      Together we will build an environment where every voice is heard,
+      every effort is recognized, and every student feels important.
+    </p>
+  </div>
+</div>
+
+<!-- ── FINAL CALL ── -->
+<section class="final-section">
+  <div class="final-inner">
+    <p class="section-label">Final Message</p>
+    <p class="body-text" style="max-width:620px; margin:0 auto; font-size:16px; text-align:center;">
+      If you believe in fairness, merit and equal opportunity — this is the moment to choose the right leadership.
+      I am not here to make promises. I am here to take responsibility.
+      <br><br>
+      I will stand with you. I will speak for you. I will work for you with complete dedication.
+      Together we will lead with <strong style="color:var(--cream);">strength, unity and purpose.</strong>
+    </p>
+
+    <div class="promise-grid">
+      <div class="promise-block">
+        <span class="promise-label">Vote for</span>
+        <div class="promise-word">Fairness</div>
+      </div>
+      <div class="promise-block">
+        <span class="promise-label">Vote for</span>
+        <div class="promise-word">Merit</div>
+      </div>
+      <div class="promise-block">
+        <span class="promise-label">Vote for</span>
+        <div class="promise-word">Leadership</div>
+      </div>
+    </div>
+
+    <div class="hero-divider" style="margin: 0 auto 0;"><div class="diamond"></div></div>
+
+    <p class="cta-name">Vote <span>Shehram</span><br>Karim</p>
+    <p class="cta-post">SVL Vice President</p>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <p class="footer-text">Shehram Karim &nbsp;·&nbsp; SVL Vice President Campaign &nbsp;·&nbsp; Together We Lead</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  document.querySelectorAll('.goal-item').forEach((item, i) => {
+    item.style.transitionDelay = (i * 0.06) + 's';
+  });
+</script>
+</body>
+</html>
